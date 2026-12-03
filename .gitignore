@@ -1,0 +1,25 @@
+# Rust
+/target/
+**/*.rs.bk
+
+# Node / TypeScript
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Local archive / cache / fixtures
+.archive/
+.local_cache/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.raw.json.zst
+extractors/bulk-cdp/fixtures/*.json
+!extractors/bulk-cdp/fixtures/.gitkeep
+extractors/bulk-cdp/.state.json
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

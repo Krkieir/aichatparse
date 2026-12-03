@@ -1,0 +1,18 @@
+[package]
+name = "ai-archive-widgets"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+ai-archive-core = { path = "../core" }
+axum.workspace = true
+lol_html.workspace = true
+reqwest.workspace = true
+serde.workspace = true
+sha2.workspace = true
+hex.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tower-http.workspace = true
+tracing.workspace = true

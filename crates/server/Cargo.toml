@@ -1,0 +1,20 @@
+[package]
+name = "ai-archive-server"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+ai-archive-core = { path = "../core" }
+ai-archive-index = { path = "../index" }
+ai-archive-mcp = { path = "../mcp" }
+ai-archive-widgets = { path = "../widgets" }
+axum.workspace = true
+rust-embed.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tower-http.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true

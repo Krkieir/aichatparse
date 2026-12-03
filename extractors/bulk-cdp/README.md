@@ -1,0 +1,26 @@
+# `@ai-archive/bulk-cdp`
+
+Сборщик истории чатов через подключение к открытому Chrome по CDP (`--remote-debugging-port=9222`).
+
+## Возможности
+- Подключение к живой сессии браузера без хранения паролей и обхода капч.
+- Абстракция `ProviderAdapter` (первая реализация — Google Gemini).
+- Гибридный сбор для Gemini:
+  - Перехват RPC `batchexecute` (`MaZiqc` для списка чатов, `hNvQHb` для веток и сырого Markdown).
+  - DOM-fallback для извлечения Canvas, динамических SVG/HTML-виджетов.
+  - Аутентифицированное скачивание вложений с дедупликацией по SHA-256.
+- Инкрементальная синхронизация, чекпоинты с resume, экспоненциальный backoff, сохранение сырых дампов в `.raw.json.zst`.
+- Режим `--save-fixture <chat_id>` для выгрузки анонимизируемой тест-фикстуры в `fixtures/`.
+
+## Использование
+
+```bash
+npm install
+npm run build
+
+# Обычный инкрементальный сбор:
+node dist/index.js --cdp-url http://127.0.0.1:9222 --provider gemini --out ../../.archive --cache ../../.local_cache
+
+# Выгрузка тест-фикстуры конкретного чата:
+node dist/index.js --cdp-url http://127.0.0.1:9222 --provider gemini --save-fixture <chat_id>
+```
